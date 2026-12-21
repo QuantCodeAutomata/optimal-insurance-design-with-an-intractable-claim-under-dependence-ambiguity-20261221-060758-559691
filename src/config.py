@@ -84,7 +84,7 @@ EX43_SEC_SCALE = 3.0 / 8.0  # Q_v(s) = SEC_SCALE log s; Example 4.3
 EX43_BETA = 0.75  # power distortion w(s) = s^BETA; Example 4.3
 EX43_VARPI = 1.5  # initial wealth; Example 4.3
 EX43_THETA = 0.20  # loading; Example 4.3
-EX43_EPS_PAPER = list(np.geomspace(2e-5, 0.05, 15))  # radii of Figure 5; the paper reports the range [2e-5, 0.05]
+EX43_EPS_PAPER = [2e-5, 5e-5, 1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3, 1e-2, 2e-2, 5e-2, 1e-1, 2e-1]  # radii: 2e-5 (text of Example 4.3) and the radii of the Figure 5 tables; Example 4.3
 EX43_EPS_RUN = EX43_EPS_PAPER  # radii executed
 EX43_N_UNIFORM = 400  # bulk cells; resolution choice
 EX43_N_TAIL = 1400  # geometric tail cells; resolution choice
@@ -100,6 +100,7 @@ EX43_NOISE_EPS = 2e-5  # radius of the solver-noise check of the regret (smalles
 EX43_PAPER_EPS1E3 = {"L": 0.042, "P": 1.1e-7, "s_eps": 6.5e-8}  # values reported at eps = 1e-3 in the text of Example 4.3 (Figure 5); Example 4.3
 EX43_PAPER_S_EPS_2E5 = 8.5e-9  # s_eps reported at eps = 2e-5 in the text of Example 4.3; Example 4.3
 EX43_PAPER_TABLE_EPS1E3 = {"L": 0.42, "P": 1.8e-5, "s_eps": 1.4e-5}  # values of the Figure 5 data table of the paper at eps = 1e-3 (internally inconsistent with L = s^{1/8}); Example 4.3
+EX43_PAPER_TABLE_B = {5e-5: (0.73, 4.4), 1e-4: (0.71, 3.8), 2e-4: (0.68, 3.2), 5e-4: (0.65, 2.6), 1e-3: (0.62, 2.0), 2e-3: (0.58, 1.6), 5e-3: (0.55, 1.2), 1e-2: (0.52, 0.9), 2e-2: (0.49, 0.8), 5e-2: (0.46, 0.7), 1e-1: (0.43, 0.6), 2e-1: (0.37, 0.5)}  # Figure 5(b) table: eps -> (P/P_asym, P/eps^2); Example 4.3
 EX43_PAPER_P_RATIO = 0.7  # reported limit-range of P_eps / P_asym; Example 4.3
 EX43_PAPER_SLOPES = {"s_eps": 2.0, "L": 0.25, "P": 1.75}  # theoretical log-log slopes vs eps (r_* = 7/4); Theorems 4.6, 4.7
 

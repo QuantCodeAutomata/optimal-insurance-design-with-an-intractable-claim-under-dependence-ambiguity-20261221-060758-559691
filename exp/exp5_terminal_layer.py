@@ -154,6 +154,10 @@ def main() -> None:
     save_table(gtab, "exp5_grid_convergence")
 
     noise_df, _ = sweep(grid_for(scale), [C.EX43_NOISE_EPS], mu_min=1e-15, newton_tol=1e-12)
+    tab_b = pd.DataFrame([{"eps": e, "P_over_Pasym_paper": a, "P_over_Pasym_run": float(df.P_over_Pasym[np.isclose(df.eps, e)].iloc[0]),
+                           "P_over_eps2_paper": b, "P_over_eps2_run": float(df.P_over_eps2[np.isclose(df.eps, e)].iloc[0])}
+                          for e, (a, b) in C.EX43_PAPER_TABLE_B.items()])
+    save_table(tab_b, "exp5_table_b_comparison")
     base_row = df.iloc[(df.eps - C.EX43_NOISE_EPS).abs().argmin()]
     i3 = int((df.eps - 1e-3).abs().argmin())
 
