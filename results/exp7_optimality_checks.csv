@@ -1,0 +1,4 @@
+eps,r,lambda_tilde,psi_residual,max_equality_residual_above_r,max_ratio_below_r,min_neg_gamma_below_r,max_abs_gamma_above_r,gamma_min_on_upper_half,gamma_max_on_upper_half
+0,0.5,14.316881,2.2634925e-05,8.8817842e-16,0.78693868,0.00032415401,2.9826837e-07,-1,-1
+0.5,0.51248976,14.863502,1.088562e-05,6.6613381e-16,0.99928097,8.5528691e-07,3.0965629e-07,-1,-1
+1,0.52376479,15.37486,3.1687019e-08,7.7715612e-16,0.99995565,-2.4424633e-07,3.203096e-07,-1,-1

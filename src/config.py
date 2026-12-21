@@ -26,6 +26,13 @@ EX31_VARPI = 1.0  # initial wealth; not specified in the paper (CARA: contract i
 EX31_EPS = [0.0, 0.4, 0.8, 1.0]  # ambiguity radii; Example 3.1 / Figure 2
 EX31_N_CELLS = 2000  # cells of the discretisation (paper gives no mesh); at least 2000 as a resolution choice
 EX31_OBSTACLE_N = 4000  # grid points for the double-obstacle boundary-value problem; not specified in the paper
+EX31_OBSTACLE_DELTA = (1e-2, 1e-10)  # (start, end) width of the sigmoid regularisation in the continuation of the double-obstacle solver; numerical choice
+EX31_X_TABLE = [0.5, 1.0, 1.5, 2.0, 2.5, 2.6]  # loss grid of the indemnity table; Example 3.1 / Figure 2
+EX31_PAPER_PREMIUM = [0.24, 0.47, 0.69, 0.80]  # reported premiums at eps = 0, 0.4, 0.8, 1.0; Figure 2
+EX31_PAPER_EPS08 = {"I(1)": 0.43, "I(1.5)": 0.83, "I(2)": 0.83, "I(2.5)": 0.83, "cov(1)": 0.80, "cov(1.5)": 0.47}  # reported values at eps = 0.8 (I(1.5) is flagged uncertain in the task notes); Figure 2
+EX31_COV_TOL = 1e-3  # marginal coverage within this distance of 0 or 1 counts as retention / full coverage when locating regions; numerical choice
+EX31_MIN_SEG_CELLS = 3  # region segments shorter than this many cells are absorbed into the preceding segment (transition cells); numerical choice
+EX31_EDGE_MARGIN_CELLS = 10  # cells next to a region change excluded from the coinsurance-rate deviation (boundary smearing); numerical choice
 
 # ------------------------------------------------------------------ exp_3: Example 4.1
 EX41_THETA = 0.2  # loading, 1 + theta = 6/5; Example 4.1
@@ -33,6 +40,13 @@ EX41_VARPI = 1.0  # initial wealth of the certainty-equivalent panel; Example 4.
 EX41_N_CELLS = 800  # cells on [1/2, 1] of the convex discretisation (paper requires >= 400 in this replication's check); not specified in the paper
 EX41_EPS_GRID = [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 1.0 / 3.0, 0.5, 1.0]  # radii of the sweep; Example 4.1
 EX41_D_GRID = 41  # number of deductibles of the Pareto-frontier panel; not specified in the paper
+EX41_EPS_COUNTERFACTUAL = [0.0, 0.2, 0.5, 1.0]  # radii of the m0 = 0 counterfactual solve; chosen for this replication (Example 4.1 discussion)
+EX41_PAPER_D = {0.0: 0.33, 0.2: 0.15, 1.0 / 3.0: 0.0}  # reported deductibles d_eps at eps = 0, 0.2, 1/3; Example 4.1 / Figure 3
+EX41_PAPER_FRONTIER = [(0.477, 0.478), (0.480, 0.476), (0.485, 0.460), (0.490, 0.438), (0.492, 0.412), (0.493, 0.412)]  # reported Pareto-frontier points (CE_C0, CE_C^-) read from the Figure 3(d) table; Example 4.1
+EX41_PAPER_INDEMNITY = {0.0: [0.0, 0.0, 0.08, 0.26, 0.46, 0.66], 0.12: [0.0, 0.0, 0.16, 0.38, 0.58, 0.76], 0.24: [0.0, 0.08, 0.24, 0.50, 0.70, 0.88]}  # reported I_eps(x) at x = 0, .2, .4, .6, .8, 1 (Figure 3(c) table)
+EX41_X_TABLE = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]  # loss grid of the indemnity comparison; Example 4.1 / Figure 3(c)
+EX41_FULL_TOL = 5e-3  # numerical retention below which a solution counts as full insurance (O(1/n) bias at the threshold eps = 1/3); numerical choice
+EX41_PARETO_D_MAX = 1.0  # largest deductible of the frontier panel (d = 1 is no insurance); Example 4.1
 
 # ------------------------------------------------------------------ exp_4: Example 4.2
 EX42_ETA = 1.0  # CARA coefficient; Example 4.2
@@ -49,10 +63,22 @@ EX42_N_UNIFORM = 1000  # bulk cells (uniform in p); resolution choice
 EX42_N_TAIL = 3000  # geometric tail cells s in [S_MIN, S_TAIL]; resolution choice
 EX42_S_TAIL = 1e-3  # start of the geometric tail grid (tail probability); resolution choice
 EX42_S_MIN = 1e-12  # end of the geometric tail grid (tail probability); resolution choice
+EX42_FULL_FACTOR = 2  # grid refinement factor of the --full run (cells multiplied); resolution choice
+EX42_TERMINAL_TOL = 1e-3  # retention slope below which a cell counts as full marginal coverage (I' = 1); numerical choice
+EX42_X_GRID = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]  # coarse loss grid of the indemnity table (money); Figure 4
+EX42_BETA_CRIT_SWEEP = [1.20, 1.35, 1.45, 1.52, 1.60, 1.70, 1.85, 2.10]  # beta_Y values of the phase-boundary sweep (eps = EX42_EPS_PHASE); Corollary 4.5
+EX42_GRID_VARIANTS = [(250, 750, 1e-12), (1000, 3000, 1e-12), (2000, 6000, 1e-12), (1000, 3000, 1e-16)]  # (n_uniform, n_tail, s_min) of the grid-convergence study; resolution choice
+EX42_GRID_EPS = [0.25, 0.02, 0.005]  # radii of the grid-convergence study (beta_Y = EX42_BETA_SWEEP); resolution choice
+EX42_CAP_MESHES = [200, 400, 800, 1600, 3200]  # uniform meshes (cells) of the eps = 0 cap discretisation-bias study; resolution choice
+EX42_INDEX_S_LIMIT = (1e-150, 1e-250)  # tail probabilities of the local-slope estimate of kappa_W; numerical choice
+EX42_PAPER_I5_PHASE = {"1.18": 3.3, "1.38": 2.9}  # reported I(5) of Figure 4(a) (money); Example 4.2
+EX42_PAPER_CAP_PHASE = {"2.1": 1.15}  # reported flat cap I(x>=3) for beta_Y = 2.10 (money); Example 4.2
+EX42_PAPER_I5_SWEEP = {"0.25": 3.9, "0.005": 1.05}  # reported I(5) of Figure 4(b) for beta_Y = 1.30 (money); Example 4.2
+EX42_PAPER_CAP_EPS0 = 0.8  # reported cap I(x), x>=2, at eps = 0 (money; the task spec quotes 0.85 for Figure 4(a)); Example 4.2
 
 # ------------------------------------------------------------------ exp_5: Example 4.3 / Theorems 4.6, 4.7
 EX43_ETAS = [1.0, 2.0]  # exponential-mixture rates of u(w) = -e^{-w} - e^{-2w}/2; Example 4.3
-EX43_BS = [1.0, 0.5]  # mixture weights b_l; Example 4.3
+EX43_BS = [1.0, 1.0]  # mixture weights b_l of u(w) = -sum_l (b_l/eta_l) e^{-eta_l w} (b = (1,1) gives u = -e^{-w} - e^{-2w}/2, u' = e^{-w} + e^{-2w}); Example 4.3
 EX43_GAMMA = 1.0 / 8.0  # primary tail exponent: Q_X(p) = 1 - (1-p)^{GAMMA}; Example 4.3
 EX43_SEC_SCALE = 3.0 / 8.0  # Q_v(s) = SEC_SCALE log s; Example 4.3
 EX43_BETA = 0.75  # power distortion w(s) = s^BETA; Example 4.3
@@ -64,10 +90,22 @@ EX43_N_UNIFORM = 400  # bulk cells; resolution choice
 EX43_N_TAIL = 1400  # geometric tail cells; resolution choice
 EX43_S_TAIL = 1e-2  # start of geometric tail grid; resolution choice
 EX43_S_MIN = 1e-16  # smallest geometric tail probability; resolution choice
+EX43_FULL_FACTOR = 2  # grid refinement factor of the --full run (cells multiplied); resolution choice
+EX43_TERMINAL_TOL = 1e-3  # retention slope below which a cell counts as full marginal coverage (I' = 1); numerical choice
+EX43_GRID_VARIANTS = [(200, 700), (400, 1400), (800, 2800)]  # (n_uniform, n_tail) of the grid-convergence study; resolution choice
+EX43_GRID_EPS = [2e-5, 1e-3, 5e-2]  # radii of the grid-convergence study; resolution choice
+EX43_FIT_EPS_MAX = 1e-3  # largest radius entering the small-eps log-log slope fits (asymptotic regime); numerical choice
+EX43_SNAP_TOL = 1e-4  # slopes within this distance of 0 or 1 are snapped to the bound before evaluating regrets (removes log-barrier slack); numerical choice
+EX43_NOISE_EPS = 2e-5  # radius of the solver-noise check of the regret (smallest radius); numerical choice
+EX43_PAPER_EPS1E3 = {"L": 0.042, "P": 1.1e-7, "s_eps": 6.5e-8}  # values reported at eps = 1e-3 in the task spec (Figure 5); Example 4.3
+EX43_PAPER_S_EPS_2E5 = 8.5e-9  # s_eps reported at eps = 2e-5 in the task spec; Example 4.3
+EX43_PAPER_TABLE_EPS1E3 = {"L": 0.42, "P": 1.8e-5, "s_eps": 1.4e-5}  # values of the Figure 5 data table of the paper at eps = 1e-3 (internally inconsistent with L = s^{1/8}); Example 4.3
+EX43_PAPER_P_RATIO = 0.7  # reported limit-range of P_eps / P_asym; Example 4.3
+EX43_PAPER_SLOPES = {"s_eps": 2.0, "L": 0.25, "P": 1.75}  # theoretical log-log slopes vs eps (r_* = 7/4); Theorems 4.6, 4.7
 
 # ------------------------------------------------------------------ exp_6: Example 5.1 / Theorem 5.7
 EX51_ETAS = [1.0, 2.0]  # rates of u(w) = -e^{-w} - e^{-2w}/2; Example 5.1
-EX51_BS = [1.0, 0.5]  # weights; Example 5.1
+EX51_BS = [1.0, 1.0]  # weights b_l of u(w) = -sum_l (b_l/eta_l) e^{-eta_l w}, i.e. u = -e^{-w} - e^{-2w}/2; Example 5.1
 EX51_X_BAR = 4.0  # X = 4U; Example 5.1
 EX51_DIST_K = 2.0  # w(s) = (1 - e^{-K s})/(1 - e^{-K}); Example 5.1
 EX51_VARPI = 1.0  # initial wealth; Example 5.1
@@ -82,9 +120,13 @@ EX51_P_THETA = 0.6  # p_theta = 3/5 (loading-implied threshold); Example 5.1
 EXD1_VARPI = 1.0  # initial wealth of the exposure panel; Example D.1
 EXD1_EPS = [0.0, 0.5, 1.0]  # radii; Example D.1
 EXD1_N_CELLS = 2000  # cells of the independent numerical solve; resolution choice (even, so p = 1/2 is a node)
+EXD1_X_TABLE = [1.0, 2.0, 2.5, 3.0, 3.5, 4.0]  # coarse loss grid of the indemnity table; Example D.1
+EXD1_PAPER = {"attach": (2.000, 2.095), "expenditure": (0.729, 0.670), "exposure": (0.1250, 0.1180), "I_2.5": (0.40, 0.34, 0.34), "I_4": (1.48, 1.42, 1.42)}  # reported values at eps = 0 (and 0.5, 1); Example D.1 table
+EXD1_P_GRID = 4001  # rank grid of the optimality-condition (KKT) check; numerical choice
 
 # ------------------------------------------------------------------ exp_8: Example D.2
 EXD2_EPS = [0.0, 0.12, 0.26, 0.42, 0.6, 0.8, 1.0]  # radii; Example D.2 / Figure 8
+EXD2_EPS_TABLE = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]  # extra radii of the expenditure/exposure table of Figure 8(a); Example D.2
 EXD2_N_CELLS = 2000  # cells of the discretisation; resolution choice
 EXD2_P_GRID = 2001  # rank grid of the Theorem 4.1 test; resolution choice
 
@@ -135,3 +177,14 @@ EXD3_N_UNIFORM = 600  # bulk cells; resolution choice
 EXD3_N_TAIL = 1500  # geometric tail cells; resolution choice
 EXD3_S_TAIL = 1e-2  # start of the geometric tail; resolution choice
 EXD3_S_MIN = 1e-12  # end of the geometric tail; resolution choice
+EXD3_FULL_FACTOR = 2  # grid refinement factor of the --full run (cells multiplied); resolution choice
+EXD3_MESH_VARIANTS = [(300, 750), (600, 1500), (1200, 3000)]  # (n_uniform, n_tail) of the mesh-convergence study; resolution choice
+EXD3_TERMINAL_TOL = 1e-3  # retention slope below which a cell counts as full marginal coverage (I' = 1); numerical choice
+EXD3_DICH_R_MAX = 1e3  # product dichotomy evaluated up to r = log(1/s) = R_MAX (s down to e^{-1000}); closed form, no solve
+EXD3_DICH_N = 400  # number of log-spaced points of the dichotomy curve; resolution choice
+EXD3_DICH_S_REPORT = 1e-12  # smallest s at which the dichotomy sign is reported from the solved-grid range; paper Figure 9a range
+EXD3_X_GRID = [0.0, 1.0, 2.0, 3.0, 3.4189, 4.0, 4.5, 5.0]  # coarse loss grid of the indemnity table (x_0.99 = 3.4189); monetary units
+EXD3_P_REF = 0.99  # rank p at which x_p = Q_X(p) starts the incremental-payout measure; Example D.3 Figure 9b
+EXD3_PAPER_INCR = {"0.35": 1.45, "0.55": 1.25, "0.9": 0.85, "1.5": 0.0}  # reported incremental payouts I(5)-I(x_0.99) at eps = 0.05; Example D.3 (read from Figure 9b)
+EXD3_PAPER_CAP_C15 = 2.0  # reported flat cap level of I at eps = 0.05 for c = 1.5 (x >= 3); Example D.3
+EXD3_PAPER_CAP_EPS0 = 1.6  # reported eps = 0 cap level; Example D.3

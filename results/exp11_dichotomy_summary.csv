@@ -1,0 +1,5 @@
+c,log_product_at_s1e-12,log_product_at_r1e3,limit,tail_trend_negative
+0.35,-6.3160681,-22.63938,-inf,True
+0.55,-5.2459089,-16.311663,-inf,True
+0.9,-3.3731302,-5.2381586,-inf,True
+1.5,-0.16265238,13.744992,+inf,False

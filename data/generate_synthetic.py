@@ -147,7 +147,7 @@ def example_d2() -> Economy:
 
     pi0 = cf.pi0_d2()
     ind_const = np.sinh(etas) / etas  # E[e^{-eta Y}], Y ~ U[-1,1]
-    return Economy("example_d2", 1.0 + pi0, 0.0, 0.0, etas, np.array([1.0, 0.5]), 1.0,
+    return Economy("example_d2", 1.0 + pi0, 0.0, 0.0, etas, np.array([1.0, 1.0]), 1.0,
                    lambda s: 1.0 - np.asarray(s, float), w, _const_ref(ind_const),
                    lambda l, s: np.exp(etas[l]) * (1.0 - np.exp(-2.0 * etas[l] * np.asarray(s, float))) / (2.0 * etas[l]),
                    ref_kernel=lambda l, p: np.full_like(np.asarray(p, float), ind_const[l]),
@@ -174,7 +174,7 @@ def example_d4(distortion: str = "wang", dara_wealth: float | None = None, tau_y
         etas, bs, w_ref, varpi = np.array([C.EXD4_CARA_ETA]), np.array([1.0]), 0.0, 1.0
     else:
         a, e1, e2, w_ref = C.EXD4_DARA
-        etas, bs, varpi = np.array([e1, e2]), np.array([a, 1.0 - a]), w_ref, dara_wealth
+        etas, bs, varpi = np.array([e1, e2]), np.array([a, 1.0 - a]), dara_wealth
     mu = C.EXD4_MU_Y
     m0 = C.EXD4_M0
     # secondary claim Y = mu + tau (2V - 1): e^{-eta Q_v(v)} = e^{-eta mu} e^{-eta tau (2v - 1)}

@@ -1,0 +1,5 @@
+eps,retention_numeric,premium_numeric,cs_residual,full_insurance_numeric,ratio_first_dollar
+0,0.63868227,0.078332697,1.5980375e-10,False,1
+0.2,0.46155927,0.17395123,1.5980281e-10,False,1
+0.5,0.3425,0.25938375,1.5974509e-10,False,1
+1,0.2375,0.34884375,1.5975034e-10,False,1

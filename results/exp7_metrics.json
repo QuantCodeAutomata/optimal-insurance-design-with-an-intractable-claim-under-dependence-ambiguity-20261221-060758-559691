@@ -1,0 +1,65 @@
+{
+  "n_cells": 2000,
+  "theta": 0.14180295252909203,
+  "theta_paper": 0.1418,
+  "r_at_eps0": 0.5,
+  "attachment_eps0_to_eps1": [
+    2.0,
+    2.0950591405472325
+  ],
+  "attachment_paper": [
+    2.0,
+    2.095
+  ],
+  "expenditure_eps0_to_eps1": [
+    0.7286856233881394,
+    0.6700107225355175
+  ],
+  "expenditure_paper": [
+    0.729,
+    0.67
+  ],
+  "exposure_eps0_to_eps1": [
+    0.12513690413819847,
+    0.11800576394037876
+  ],
+  "exposure_paper": [
+    0.125,
+    0.118
+  ],
+  "I_at_2.5_computed_eps_0_0.5_1": [
+    0.375,
+    0.3375307136941038,
+    0.3037056445895756
+  ],
+  "I_at_2.5_paper": [
+    0.4,
+    0.34,
+    0.34
+  ],
+  "I_at_4_computed_eps_0_0.5_1": [
+    1.5,
+    1.462530713694104,
+    1.4287056445895756
+  ],
+  "I_at_4_paper": [
+    1.48,
+    1.42,
+    1.42
+  ],
+  "attachment_increasing": true,
+  "expenditure_decreasing": true,
+  "exposure_decreasing": true,
+  "max_dev_I_numeric_vs_closed_form": 0.0003601456156212546,
+  "max_attachment_gap_numeric_fit": 2.4314040958373084e-07,
+  "max_premium_gap": 1.9127484740533163e-07,
+  "max_psi_residual": 2.2634924563780245e-05,
+  "max_equality_residual_above_r": 8.881784197001252e-16,
+  "max_ratio_below_r": 0.9999556455732622,
+  "min_neg_gamma_below_r": -2.4424632982800176e-07,
+  "gamma_on_upper_half_range": [
+    -1.000000000051678,
+    -0.9999999998906015
+  ],
+  "max_cs_residual": 7.613714076056776e-11
+}

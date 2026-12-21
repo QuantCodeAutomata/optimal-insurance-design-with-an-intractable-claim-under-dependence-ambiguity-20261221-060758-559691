@@ -1,0 +1,9 @@
+eps,ratio_quadrature,ratio_closed_form,one_plus_theta,full_insurance_iff
+0,1,1,1.2,False
+0.1,1.06,1.06,1.2,False
+0.2,1.12,1.12,1.2,False
+0.3,1.18,1.18,1.2,False
+0.33333333,1.2,1.2,1.2,True
+0.4,1.24,1.24,1.2,True
+0.5,1.3,1.3,1.2,True
+1,1.6,1.6,1.2,True

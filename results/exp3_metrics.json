@@ -1,0 +1,102 @@
+{
+  "n_cells": 800,
+  "eps_full_theory": 0.3333333333333333,
+  "eps_full_numeric_first_full": 0.3333333333333333,
+  "full_insurance_numeric_matches_theory": true,
+  "max_abs_err_deductible": 2.5065005423463858e-05,
+  "max_abs_err_premium": 8.729705488486061e-06,
+  "max_cs_residual": 3.1960094434838354e-10,
+  "ratio_at_eps_full": 1.2,
+  "d_computed": {
+    "0": 0.3333333333333333,
+    "0.2": 0.14864601520871928,
+    "0.3333": 0.0
+  },
+  "d_paper": {
+    "0": 0.33,
+    "0.2": 0.15,
+    "0.3333": 0.0
+  },
+  "premium_eps0_computed": 0.13333333333333336,
+  "premium_eps0_paper": 0.13333333333333333,
+  "premium_full_computed": 0.3,
+  "premium_full_paper": 0.3,
+  "counterfactual_min_retention": 0.23750000354780854,
+  "counterfactual_full_insurance_ever": false,
+  "zero_exposure_deductibles": [
+    0.0
+  ],
+  "indemnity_max_abs_dev_vs_closed_form": 1.4505965901662199e-05,
+  "indemnity_max_abs_dev_vs_paper_table": {
+    "0": 0.013320656874438327,
+    "0.12": 0.013807646730429612,
+    "0.24": 0.052833229635506074
+  },
+  "frontier_paper_vs_computed": [
+    {
+      "ce_c0": 0.477,
+      "ce_adv_paper": 0.478,
+      "ce_adv_computed": 0.4765660389640108
+    },
+    {
+      "ce_c0": 0.48,
+      "ce_adv_paper": 0.476,
+      "ce_adv_computed": 0.4702028521603865
+    },
+    {
+      "ce_c0": 0.485,
+      "ce_adv_paper": 0.46,
+      "ce_adv_computed": 0.4574646043185224
+    },
+    {
+      "ce_c0": 0.49,
+      "ce_adv_paper": 0.438,
+      "ce_adv_computed": 0.4386091313616714
+    },
+    {
+      "ce_c0": 0.492,
+      "ce_adv_paper": 0.412,
+      "ce_adv_computed": 0.42403903108696483
+    },
+    {
+      "ce_c0": 0.493,
+      "ce_adv_paper": 0.412,
+      "ce_adv_computed": 0.4117635517366057
+    }
+  ],
+  "ce_eps0_computed": [
+    0.4925113498679966,
+    0.4117635517366057
+  ],
+  "ce_eps0_paper_reading": [
+    0.492,
+    0.412
+  ],
+  "ce_eps_full_computed": [
+    0.47685644868579,
+    0.47685644868579
+  ],
+  "ce_eps_full_paper_reading": [
+    0.477,
+    0.478
+  ],
+  "ce_no_insurance_computed": [
+    0.4700036703994166,
+    0.32283906294006537
+  ],
+  "max_abs_delta_exposure_at_full": 0.0,
+  "ce_deductible_above_threshold_computed": {
+    "0.35": [
+      0.4924783529853888,
+      0.40859726887425174
+    ],
+    "0.6": [
+      0.4855314136061234,
+      0.3636766641185407
+    ],
+    "0.85": [
+      0.47349171928594425,
+      0.330255995149892
+    ]
+  }
+}
