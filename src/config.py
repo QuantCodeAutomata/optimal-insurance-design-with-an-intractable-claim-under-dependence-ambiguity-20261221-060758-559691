@@ -188,3 +188,24 @@ EXD3_P_REF = 0.99  # rank p at which x_p = Q_X(p) starts the incremental-payout 
 EXD3_PAPER_INCR = {"0.35": 1.45, "0.55": 1.25, "0.9": 0.85, "1.5": 0.0}  # reported incremental payouts I(5)-I(x_0.99) at eps = 0.05; Example D.3 (read from Figure 9b)
 EXD3_PAPER_CAP_C15 = 2.0  # reported flat cap level of I at eps = 0.05 for c = 1.5 (x >= 3); Example D.3
 EXD3_PAPER_CAP_EPS0 = 1.6  # reported eps = 0 cap level; Example D.3
+
+# ------------------------------------------------------------------ exp_9: Section 7 rank-dependent duality
+EX9_ETA = 1.0  # CARA coefficient of both instances; Section 7
+EX9_THETA_SMOOTH = 0.1  # loading of the smooth instance (Y ~ U[-1,0], atomless X); the paper gives no Section 7 example
+EX9_X_MAX = 2.6  # Q_X(p) = X_MAX p of the smooth instance; the paper gives no Section 7 example
+EX9_W_EXP_COEF = 2.0  # w(s) = (1 - e^{-k s})/(1 - e^{-k}) of the smooth instance (concave distortion used in Example D.1)
+EX9_EPS_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]  # radii of the weighting-function tables; Section 7
+EX9_N_R = 20001  # points of the rank grid r in [0,1]; resolution choice
+EX9_N_P = 20001  # points of the rank grid p in [0,1]; resolution choice
+EX9_VARPI = 1.0  # initial wealth of the RDU-representation check (CARA-invariant); not specified
+EX9_DEDUCTIBLES = [0.4, 1.0, 1.8]  # straight deductibles of the representation check; monetary units
+EX9_COINSURANCE_RATES = [0.3, 0.6]  # proportional retention rates K = rate * Q_X of the representation check
+EX9_ATTAIN_EPS = 0.5  # radius of the attainability tests; Theorem 7.2
+EX9_ATTAIN_AMPLITUDES = [0.0, 0.05, 0.15, 0.3, 0.45, 0.6]  # amplitude delta of the density perturbation h = M (1 + delta sin(2 pi p)) of the attainability tests; Theorem 7.2
+EX9_N_COUPLING = 120  # cells of the discretised martingale-coupling linear program on each of the two marginals; resolution choice
+EX9_CX_TOL = 1e-9  # tolerance of the convex-order call-function comparison; numerical choice
+EX9_N_T = 4001  # strike grid of the call-function comparison; resolution choice
+EX9_THETA_ATOM = 0.2  # loading of the atom instance (Example 4.1 primitives, m0 = 1/2); Example 4.1
+EX9_ATOM_OSC = 1.5  # amplitude of the oscillation of h on the zero-loss ranks [0, m0] in the atom-instance attainability test; Theorem 7.2
+EX9_COUPLING_DELTAS = [0.0, 0.15, 0.3]  # perturbation amplitudes for which the martingale coupling is built; Theorem 7.2
+EX9_TOL_IDENTITY = 1e-3  # tolerance for the numerical identity checks (Proposition 7.1); numerical choice

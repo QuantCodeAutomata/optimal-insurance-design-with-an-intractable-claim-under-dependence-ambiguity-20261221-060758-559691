@@ -1,0 +1,25 @@
+{
+  "smooth": {
+    "density_identity_max_rel_err": 8.396758113754491e-09,
+    "omega_ordering_max_violation": 2.220446049250313e-16,
+    "premium_identity_max_abs_err": 3.915689328337635e-09,
+    "rdu_value_max_rel_err": 4.188698648021273e-09,
+    "bijection_max_violation": 0.0,
+    "gamma_vs_dlog_omega_density_max_abs_err": 4.063338554516349e-11,
+    "full_insurance_ever_without_atom": false
+  },
+  "atom": {
+    "density_identity_max_rel_err": 6.66133814775094e-12,
+    "omega_ordering_max_violation": 0.0,
+    "premium_identity_max_abs_err": 5.551115123125783e-17,
+    "rdu_value_max_rel_err": 2.6478776646449947e-05,
+    "bijection_max_violation": 0.0,
+    "omega_full_insurance_threshold_eps": 0.3333333333333333
+  },
+  "attainability": {
+    "support_bounds_7_10_hold_for_omega_eps": true
+  },
+  "coupling": {
+    "coupling_infeasible_for_h_outside_support": true
+  }
+}

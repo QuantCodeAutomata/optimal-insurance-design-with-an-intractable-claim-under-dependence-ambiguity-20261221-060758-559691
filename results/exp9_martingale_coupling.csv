@@ -1,0 +1,4 @@
+delta,feasible,max_abs_cond_mean_error,max_abs_u_marginal_error,max_abs_z_marginal_error,max_abs_omega_error
+0,True,4.2188475e-15,1.2270646e-09,1.2270646e-09,3.3306691e-16
+0.15,True,2.6645353e-15,1.2270647e-09,1.2270647e-09,0
+0.3,True,6.6613381e-16,1.2270647e-09,1.2270647e-09,2.7755576e-17

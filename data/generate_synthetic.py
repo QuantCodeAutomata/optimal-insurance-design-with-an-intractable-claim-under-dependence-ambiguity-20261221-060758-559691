@@ -12,6 +12,7 @@ from scipy.integrate import quad
 from src import closed_forms as cf
 from src import config as C
 from src import distortions as dist
+from src import rdu
 from src.model import Economy
 from src.quadrature import cum_quad
 
@@ -207,3 +208,30 @@ def example_d3(c: float) -> Economy:
                    adv_kernel=lambda l, s: np.exp((np.log(1.0 / np.asarray(s, float)) + t0)
                                                   - c * (np.log(1.0 / np.asarray(s, float)) + t0) ** alpha),
                    dw=dw, d2w=d2w)
+
+
+def section7_smooth() -> rdu.RduInstance:
+    """CARA instance for Section 7 (exp_9): X ~ U[0, X_MAX], Y ~ U[-1, 0], concave exponential distortion, C0 = independence."""
+    w, dw, d2w = dist.exp_concave(C.EX9_W_EXP_COEF)
+    m = float(np.e - 1.0)  # E[e^{-Y}] = int_0^1 e^v dv
+    return rdu.RduInstance(
+        eta=C.EX9_ETA, theta=C.EX9_THETA_SMOOTH, m0=0.0,
+        q_x=lambda p: C.EX9_X_MAX * np.asarray(p, float), dq_x=lambda p: np.full_like(np.asarray(p, float), C.EX9_X_MAX),
+        w=w, dw=dw, d2w=d2w,
+        a_ref=lambda p: np.full_like(np.asarray(p, float), m), a_adv=lambda p: np.exp(np.asarray(p, float)),
+        a_ref_cum=lambda p: m * np.asarray(p, float), a_adv_cum=lambda p: np.expm1(np.asarray(p, float)),
+        z_quantile=lambda u: np.exp(np.asarray(u, float)), m_eta=m, z_support=(1.0, float(np.e)))
+
+
+def section7_atom() -> rdu.RduInstance:
+    """CARA instance with a no-loss atom (exp_9): Example 4.1 primitives (m0 = 1/2, two-point Y = -+log 2, expected-value pricing)."""
+    w, dw, d2w = dist.identity()
+    lo = lambda p: np.asarray(p, float) < 0.5
+    return rdu.RduInstance(
+        eta=1.0, theta=C.EX9_THETA_ATOM, m0=0.5,
+        q_x=lambda p: np.maximum(2.0 * np.asarray(p, float) - 1.0, 0.0),
+        dq_x=lambda p: np.where(lo(p), 0.0, 2.0), w=w, dw=dw, d2w=d2w,
+        a_ref=lambda p: np.full_like(np.asarray(p, float), 1.25), a_adv=lambda p: np.where(lo(p), 0.5, 2.0),
+        a_ref_cum=lambda p: 1.25 * np.asarray(p, float),
+        a_adv_cum=lambda p: np.where(lo(p), 0.5 * np.asarray(p, float), 0.25 + 2.0 * (np.asarray(p, float) - 0.5)),
+        z_quantile=lambda u: np.where(np.asarray(u, float) < 0.5, 0.5, 2.0), m_eta=1.25, z_support=(0.5, 2.0))
