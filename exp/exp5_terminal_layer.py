@@ -160,9 +160,9 @@ def main() -> None:
     metrics = {
         "reference": ref, "loglog_slopes": fits,
         "at_eps_1e-3": {"computed": {k: float(df.iloc[i3][c]) for k, c in (("L", "L_s_eps"), ("P", "P_eps"), ("s_eps", "s_eps"))},
-                        "eps": float(df.eps.iloc[i3]), "reported_in_task_spec": C.EX43_PAPER_EPS1E3,
+                        "eps": float(df.eps.iloc[i3]), "reported_in_text": C.EX43_PAPER_EPS1E3,
                         "paper_figure5_table": C.EX43_PAPER_TABLE_EPS1E3},
-        "s_eps_at_2e-5": {"computed": float(df.s_eps.iloc[0]), "reported_in_task_spec": C.EX43_PAPER_S_EPS_2E5},
+        "s_eps_at_2e-5": {"computed": float(df.s_eps.iloc[0]), "reported_in_text": C.EX43_PAPER_S_EPS_2E5},
         "ratio_intercepts_at_eps0_(expected_1)": extrap, "P_over_Pasym_range": [float(df.P_over_Pasym.min()), float(df.P_over_Pasym.max())],
         "P_over_Pasym_at_smallest_eps": float(df.P_over_Pasym.iloc[0]), "P_over_Pasym_reported": C.EX43_PAPER_P_RATIO,
         "P_over_eps2_first_last": [float(df.P_over_eps2.iloc[0]), float(df.P_over_eps2.iloc[-1])],

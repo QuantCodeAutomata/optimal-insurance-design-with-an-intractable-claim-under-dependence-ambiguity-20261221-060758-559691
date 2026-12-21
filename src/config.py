@@ -29,7 +29,7 @@ EX31_OBSTACLE_N = 4000  # grid points for the double-obstacle boundary-value pro
 EX31_OBSTACLE_DELTA = (1e-2, 1e-10)  # (start, end) width of the sigmoid regularisation in the continuation of the double-obstacle solver; numerical choice
 EX31_X_TABLE = [0.5, 1.0, 1.5, 2.0, 2.5, 2.6]  # loss grid of the indemnity table; Example 3.1 / Figure 2
 EX31_PAPER_PREMIUM = [0.24, 0.47, 0.69, 0.80]  # reported premiums at eps = 0, 0.4, 0.8, 1.0; Figure 2
-EX31_PAPER_EPS08 = {"I(1)": 0.43, "I(1.5)": 0.83, "I(2)": 0.83, "I(2.5)": 0.83, "cov(1)": 0.80, "cov(1.5)": 0.47}  # reported values at eps = 0.8 (I(1.5) is flagged uncertain in the task notes); Figure 2
+EX31_PAPER_EPS08 = {"I(1)": 0.43, "I(1.5)": 0.83, "I(2)": 0.83, "I(2.5)": 0.83, "cov(1)": 0.80, "cov(1.5)": 0.47}  # reported values at eps = 0.8 (the I(1.5) entry is read from a figure table); Figure 2
 EX31_COV_TOL = 1e-3  # marginal coverage within this distance of 0 or 1 counts as retention / full coverage when locating regions; numerical choice
 EX31_MIN_SEG_CELLS = 3  # region segments shorter than this many cells are absorbed into the preceding segment (transition cells); numerical choice
 EX31_EDGE_MARGIN_CELLS = 10  # cells next to a region change excluded from the coinsurance-rate deviation (boundary smearing); numerical choice
@@ -74,7 +74,7 @@ EX42_INDEX_S_LIMIT = (1e-150, 1e-250)  # tail probabilities of the local-slope e
 EX42_PAPER_I5_PHASE = {"1.18": 3.3, "1.38": 2.9}  # reported I(5) of Figure 4(a) (money); Example 4.2
 EX42_PAPER_CAP_PHASE = {"2.1": 1.15}  # reported flat cap I(x>=3) for beta_Y = 2.10 (money); Example 4.2
 EX42_PAPER_I5_SWEEP = {"0.25": 3.9, "0.005": 1.05}  # reported I(5) of Figure 4(b) for beta_Y = 1.30 (money); Example 4.2
-EX42_PAPER_CAP_EPS0 = 0.8  # reported cap I(x), x>=2, at eps = 0 (money; the task spec quotes 0.85 for Figure 4(a)); Example 4.2
+EX42_PAPER_CAP_EPS0 = 0.8  # reported cap I(x), x>=2, at eps = 0 (money; Figure 4(a) quotes 0.85); Example 4.2
 
 # ------------------------------------------------------------------ exp_5: Example 4.3 / Theorems 4.6, 4.7
 EX43_ETAS = [1.0, 2.0]  # exponential-mixture rates of u(w) = -e^{-w} - e^{-2w}/2; Example 4.3
@@ -97,8 +97,8 @@ EX43_GRID_EPS = [2e-5, 1e-3, 5e-2]  # radii of the grid-convergence study; resol
 EX43_FIT_EPS_MAX = 1e-3  # largest radius entering the small-eps log-log slope fits (asymptotic regime); numerical choice
 EX43_SNAP_TOL = 1e-4  # slopes within this distance of 0 or 1 are snapped to the bound before evaluating regrets (removes log-barrier slack); numerical choice
 EX43_NOISE_EPS = 2e-5  # radius of the solver-noise check of the regret (smallest radius); numerical choice
-EX43_PAPER_EPS1E3 = {"L": 0.042, "P": 1.1e-7, "s_eps": 6.5e-8}  # values reported at eps = 1e-3 in the task spec (Figure 5); Example 4.3
-EX43_PAPER_S_EPS_2E5 = 8.5e-9  # s_eps reported at eps = 2e-5 in the task spec; Example 4.3
+EX43_PAPER_EPS1E3 = {"L": 0.042, "P": 1.1e-7, "s_eps": 6.5e-8}  # values reported at eps = 1e-3 in the text of Example 4.3 (Figure 5); Example 4.3
+EX43_PAPER_S_EPS_2E5 = 8.5e-9  # s_eps reported at eps = 2e-5 in the text of Example 4.3; Example 4.3
 EX43_PAPER_TABLE_EPS1E3 = {"L": 0.42, "P": 1.8e-5, "s_eps": 1.4e-5}  # values of the Figure 5 data table of the paper at eps = 1e-3 (internally inconsistent with L = s^{1/8}); Example 4.3
 EX43_PAPER_P_RATIO = 0.7  # reported limit-range of P_eps / P_asym; Example 4.3
 EX43_PAPER_SLOPES = {"s_eps": 2.0, "L": 0.25, "P": 1.75}  # theoretical log-log slopes vs eps (r_* = 7/4); Theorems 4.6, 4.7

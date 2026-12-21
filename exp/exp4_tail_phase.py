@@ -81,7 +81,7 @@ def run_case(beta: float, eps: float, grid: np.ndarray) -> dict:
 
 
 def indices_table() -> pd.DataFrame:
-    """Task 1: kappa_W, nu, beta_crit and the sign of s*gamma at tiny s for each beta_Y."""
+    """Part 1: kappa_W, nu, beta_crit and the sign of s*gamma at tiny s for each beta_Y."""
     kap = kappa_w_numeric()["local_slope"]
     rows = []
     for beta in sorted(set(C.EX42_BETAS + [C.EX42_BETA_SWEEP])):

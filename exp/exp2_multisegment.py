@@ -155,7 +155,7 @@ def make_figure(results: list[dict]):
 
 
 def run(n_cells: int | None = None, n_bvp: int | None = None) -> dict:
-    """Run all tasks for eps in config; write tables, figure and metrics; return the metrics."""
+    """Run all parts for eps in config; write tables, figure and metrics; return the metrics."""
     n_cells = C.EX31_N_CELLS if n_cells is None else n_cells
     n_bvp = C.EX31_OBSTACLE_N if n_bvp is None else n_bvp
     econ = example_3_1()

@@ -136,7 +136,7 @@ def _figure(sweep: pd.DataFrame, thr: pd.DataFrame, fam: pd.DataFrame, path: pd.
 
 
 def run(n: int | None = None) -> dict:
-    """Run all six tasks, write tables/figure/metrics; return the metrics dictionary."""
+    """Run all six parts, write tables/figure/metrics; return the metrics dictionary."""
     n = C.EX41_N_CELLS if n is None else n
     econ = example_4_1()
     sweep = solve_sweep(econ, C.EX41_EPS_GRID, n)

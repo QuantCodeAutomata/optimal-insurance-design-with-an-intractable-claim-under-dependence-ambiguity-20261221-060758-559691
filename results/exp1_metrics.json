@@ -1,5 +1,5 @@
 {
-  "cvxpy_obj_gap": 1.0113608839290578e-09,
-  "cvxpy_max_slope_diff": 0.005357974593367842,
-  "max_cs_residual_all": 1.8044492867502132e-06
+  "cvxpy_obj_gap": 1.0015609452906915e-09,
+  "cvxpy_max_slope_diff": 0.005302967006281634,
+  "max_cs_residual_all": 3.1960094434838354e-10
 }
