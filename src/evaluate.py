@@ -13,13 +13,16 @@ from __future__ import annotations
 import numpy as np
 
 from src.model import Disc, Economy, build_disc
-from src.solver import cs_residual, kend, premium, solve_slopes
+from src.solver import cs_residual, kend, premium, solve_slopes, solve_slopes_barrier
 
 
-def solve_economy(econ: Economy, eps: float, s: np.ndarray, **kw) -> dict:
-    """Discretise on tail-probability grid ``s`` (decreasing), solve the convex program, rebuild the contract."""
+def solve_economy(econ: Economy, eps: float, s: np.ndarray, method: str = "barrier", **kw) -> dict:
+    """Discretise on tail-probability grid ``s`` (decreasing), solve the convex program, rebuild the contract.
+
+    method 'barrier' is the O(n) log-barrier Newton solver; 'newton' the dense projected Newton solver.
+    """
     d = build_disc(econ, s, eps)
-    slopes, info = solve_slopes(d, **kw)
+    slopes, info = (solve_slopes_barrier if method == "barrier" else solve_slopes)(d, **kw)
     k_nodes = kend(d, slopes)
     return {"disc": d, "slopes": slopes, "x": d.x, "K": k_nodes, "I": d.x - k_nodes,
             "pi": premium(d, slopes), "residual": cs_residual(d, slopes)[0], "iterations": info["iterations"]}

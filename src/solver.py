@@ -180,3 +180,162 @@ def expenditure(d: Disc, s: np.ndarray) -> float:
 def indemnity_nodes(d: Disc, s: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Piecewise-linear indemnity I(x_i) = x_i - K_i^h at the nodes (Step 6); slopes 1 - s_i in [0,1]."""
     return d.x, d.x - kend(d, s)
+
+
+# ---------------------------------------------------------------------------------------------
+# Linear-complexity barrier Newton solver (paper Appendix C.4 remark: the Hessian of the
+# log-sum-exp objective is tridiagonal plus a low-rank correction in the node retentions K_i).
+# ---------------------------------------------------------------------------------------------
+def _banded_solve(diag: np.ndarray, off: np.ndarray, rhs: np.ndarray) -> np.ndarray:
+    """Solve a symmetric tridiagonal system with partial pivoting (LAPACK gtsv via solve_banded)."""
+    from scipy.linalg import solve_banded
+
+    ab = np.zeros((3, len(diag)))
+    ab[0, 1:] = off
+    ab[1] = diag
+    ab[2, :-1] = off
+    return solve_banded((1, 1), ab, rhs)
+
+
+class _KSpace:
+    """Objective log L_h in the node retentions K_1..K_n (K_0 = 0) with O(n) Hessian algebra."""
+
+    def __init__(self, d: Disc):
+        self.d = d
+        self.n = d.n
+        self.eta = d.econ.etas
+        self.a = np.append(d.c[1:], 0.0) - d.c  # d pi / d K_k = c_{k+1} - c_k
+        self.eta_sum = float(np.sum(self.eta))
+
+    def _m(self, K: np.ndarray) -> np.ndarray:
+        Kp = np.concatenate([[0.0], K])
+        return 0.5 * (Kp[1:] + Kp[:-1])
+
+    def pi(self, K: np.ndarray) -> float:
+        t = np.diff(np.concatenate([[0.0], K]))
+        return self.d.pi0 - float(np.sum(self.d.c * t))
+
+    def value(self, K: np.ndarray) -> float:
+        z = self.d.z0 + self.eta[:, None] * (self.pi(K) + np.concatenate([[0.0], self._m(K)]))[None, :]
+        return float(logsumexp(z))
+
+    def grad_and_parts(self, K: np.ndarray):
+        d = self.d
+        z = d.z0 + self.eta[:, None] * (self.pi(K) + np.concatenate([[0.0], self._m(K)]))[None, :]
+        p = np.exp(z - logsumexp(z))
+        q = p[:, 1:]
+        P = p.sum(axis=1)
+        u = 0.5 * (q + np.concatenate([q[:, 1:], np.zeros((len(self.eta), 1))], axis=1))  # B^T q_l
+        G = float(np.dot(self.eta, P)) * self.a + (self.eta[:, None] * u).sum(axis=0)
+        return G, q, P, u
+
+    def hess_parts(self, q, P, u):
+        """Return (diag, off, U, C): H = tridiag(diag, off) + U C U^T."""
+        eta2 = self.eta ** 2
+        Q = (eta2[:, None] * q).sum(axis=0)
+        qn = np.append(Q[1:], 0.0)
+        diag = 0.25 * (Q + qn)
+        off = 0.25 * Q[1:]
+        L = len(self.eta)
+        U = np.column_stack([self.a] + [u[l] for l in range(L)])
+        gvec = np.concatenate([[float(np.dot(self.eta, P))], self.eta])
+        C = np.zeros((L + 1, L + 1))
+        for l in range(L):
+            C[0, l + 1] += eta2[l]
+            C[l + 1, 0] += eta2[l]
+            C[0, 0] += eta2[l] * P[l]
+        C -= np.outer(gvec, gvec)
+        return diag, off, U, C
+
+
+def _tri_matvec(diag, off, x):
+    y = diag * x
+    y[:-1] += off * x[1:]
+    y[1:] += off * x[:-1]
+    return y
+
+
+def _solve_low_rank(diag, off, U, C, rhs, refine: int = 3):
+    """Solve (T + U C U^T) x = rhs by Woodbury with iterative refinement against the exact operator."""
+    def solve0(r):
+        Ti_r = _banded_solve(diag, off, r)
+        Ti_U = np.column_stack([_banded_solve(diag, off, U[:, j]) for j in range(U.shape[1])])
+        k = np.eye(U.shape[1]) + C @ (U.T @ Ti_U)
+        return Ti_r - Ti_U @ np.linalg.solve(k, C @ (U.T @ Ti_r))
+
+    matvec = lambda x: _tri_matvec(diag, off, x) + U @ (C @ (U.T @ x))
+    x = solve0(rhs)
+    for _ in range(refine):
+        r = rhs - matvec(x)
+        x = x + solve0(r)
+    return x
+
+
+def solve_slopes_barrier(d: Disc, mu0: float = 1e-2, mu_min: float = 1e-13, shrink: float = 0.2,
+                         newton_tol: float = 1e-10, max_newton: int = 60) -> tuple[np.ndarray, dict]:
+    """Log-barrier Newton method for min log L_h over s in [0,1]^n with O(n) work per iteration.
+
+    The barrier is mu * wt_j * (-log s_j - log(1 - s_j)) with wt_j = dx_j w(1-p_{j-1}) so that the
+    scale-adjusted residual (C.4) of the barrier solution is of the order of mu.
+    """
+    ks = _KSpace(d)
+    n = d.n
+    dx = d.dx
+    wt = dx * d.econ.w(d.s[:-1])
+    wt = wt / float(np.mean(wt))
+    K = np.cumsum(0.5 * dx)
+
+    def tvec(K):
+        return np.diff(np.concatenate([[0.0], K]))
+
+    def feasible(K):
+        t = tvec(K)
+        return bool(np.all(t > 0) and np.all(t < dx))
+
+    def merit(K, mu):
+        t = tvec(K)
+        if np.any(t <= 0) or np.any(t >= dx):
+            return np.inf
+        s = t / dx
+        return ks.value(K) / ks.eta_sum - mu * float(np.sum(wt * (np.log(s) + np.log1p(-s))))
+
+    mu = mu0
+    total = 0
+    while True:
+        for _ in range(max_newton):
+            total += 1
+            t = tvec(K)
+            s = t / dx
+            G, q, P, u = ks.grad_and_parts(K)
+            bar_t = mu * wt * (-1.0 / t + 1.0 / (dx - t))  # d barrier / d t_j
+            g = G / ks.eta_sum + (bar_t - np.append(bar_t[1:], 0.0))
+            diag, off, U, C = ks.hess_parts(q, P, u)
+            diag, off, C = diag / ks.eta_sum, off / ks.eta_sum, C / ks.eta_sum
+            dd = mu * wt * (1.0 / t ** 2 + 1.0 / (dx - t) ** 2)
+            diag = diag + dd + np.append(dd[1:], 0.0)
+            off = off - dd[1:]
+            step = _solve_low_rank(diag, off, U, C, -g)
+            dec = -float(np.dot(g, step))
+            if dec < newton_tol * max(mu, 1e-300) or dec < 1e-30:
+                break
+            alpha = 1.0
+            while not feasible(K + alpha * step):
+                alpha *= 0.5
+                if alpha < 1e-16:
+                    break
+            f0 = merit(K, mu)
+            ok = False
+            while alpha > 1e-16:
+                if merit(K + alpha * step, mu) <= f0 - 1e-4 * alpha * dec:
+                    ok = True
+                    break
+                alpha *= 0.5
+            if not ok:
+                break
+            K = K + alpha * step
+        if mu <= mu_min:
+            break
+        mu = max(mu * shrink, mu_min)
+    s = np.clip(tvec(K) / dx, 0.0, 1.0)
+    res, _ = cs_residual(d, s)
+    return s, {"iterations": total, "residual": res, "log_objective": log_objective(d, s)}
