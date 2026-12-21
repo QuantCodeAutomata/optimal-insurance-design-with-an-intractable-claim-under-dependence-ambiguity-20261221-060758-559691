@@ -73,7 +73,7 @@
   "solver_noise_regret_rel_change": 0.0,
   "naive_vs_stable_regret_max_rel_diff": 3.0804917524419692e-09,
   "grid_max_rel_spread_P": 0.019949708280869848,
-  "runtime_s": 31.663567066192627,
-  "peak_rss_mib": 152.38671875,
+  "runtime_s": 29.540571451187134,
+  "peak_rss_mib": 152.41015625,
   "full": true
 }

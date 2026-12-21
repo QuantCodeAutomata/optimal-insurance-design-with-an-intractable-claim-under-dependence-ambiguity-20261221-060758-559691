@@ -131,17 +131,6 @@ EXD2_EPS_TABLE = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]  # extra radii of the expenditur
 EXD2_N_CELLS = 2000  # cells of the discretisation; resolution choice
 EXD2_P_GRID = 2001  # rank grid of the Theorem 4.1 test; resolution choice
 
-# ------------------------------------------------------------------ exp_9: Section 7 (instance chosen for this replication)
-EX9_ETA = 1.0  # CARA coefficient; Section 7 uses exponential utility, instance not specified in the paper
-EX9_X_BAR = 2.6  # X ~ Unif[0, X_BAR]; instance not specified in the paper
-EX9_THETA = 0.1  # loading; instance not specified in the paper
-EX9_VARPI = 1.0  # initial wealth; instance not specified in the paper
-EX9_DIST_K = 2.0  # w(s) = (1 - e^{-K s})/(1 - e^{-K}); instance not specified in the paper
-EX9_EPS = [0.0, 0.25, 0.5, 0.75, 1.0]  # radii; instance not specified in the paper
-EX9_N_GRID = 4001  # rank grid size; numerical choice
-EX9_CX_TOL = 1e-9  # tolerance of convex-order tests; numerical choice
-EX9_COUPLING_N = 120  # grid points per margin of the martingale-transport LP; numerical choice
-
 # ------------------------------------------------------------------ exp_10: Appendix D.4
 EXD4_M0 = 0.10  # no-loss atom; Appendix D.4
 EXD4_X_SCALE = 5.0  # X | X>0 ~ 5 Beta(1,3); Appendix D.4

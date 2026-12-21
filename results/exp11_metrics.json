@@ -50,7 +50,7 @@
   },
   "mesh_max_incr_spread": 0.0010514618347761129,
   "max_residual": 9.074975190053672e-07,
-  "runtime_s": 19.217368364334106,
-  "peak_rss_mib": 151.87890625,
+  "runtime_s": 16.281490564346313,
+  "peak_rss_mib": 151.80859375,
   "full": true
 }
