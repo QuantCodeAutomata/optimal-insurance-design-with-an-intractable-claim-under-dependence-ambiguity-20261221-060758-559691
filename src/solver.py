@@ -118,26 +118,31 @@ def solve_slopes(d: Disc, s0: np.ndarray | None = None, tol: float = 1e-11, max_
         delta = min(0.1, float(pg.max()))
         active = ((s <= delta) & (g > 0)) | ((s >= 1.0 - delta) & (g < 0))
         free = ~active
-        step = np.zeros(n)
-        if free.any():
-            Hf = H[np.ix_(free, free)]
-            mu = ridge * max(float(np.mean(np.diag(Hf))), 1e-300)
-            Hf = Hf + mu * np.eye(Hf.shape[0])
-            try:
-                dt = np.linalg.solve(Hf, -g[free])
-            except np.linalg.LinAlgError:
-                dt = -g[free]
-            step[free] = dt / d.dx[free]
-        if float(np.dot(g, step * d.dx)) >= 0.0:
-            step = -gn / d.dx  # gradient fallback in t-space
-        alpha, accepted = 1.0, False
-        for _ in range(60):
-            s_new = np.clip(s + alpha * step, 0.0, 1.0)
-            f_new = log_objective(d, s_new)
-            if f_new <= f + 1e-4 * float(np.dot(g, (s_new - s) * d.dx)) + 1e-15 * abs(f):
-                accepted = True
+        accepted = False
+        for damping in (ridge, 1e-9, 1e-6, 1e-3, 1e-1, None):
+            step = np.zeros(n)
+            if damping is None:
+                step = -gn / d.dx  # projected-gradient fallback in t-space
+            elif free.any():
+                Hf = H[np.ix_(free, free)]
+                mu = damping * max(float(np.mean(np.diag(Hf))), 1e-300)
+                try:
+                    dt = np.linalg.solve(Hf + mu * np.eye(Hf.shape[0]), -g[free])
+                except np.linalg.LinAlgError:
+                    continue
+                step[free] = dt / d.dx[free]
+            if float(np.dot(g, step * d.dx)) >= 0.0:
+                continue
+            alpha = 1.0
+            for _ in range(40):
+                s_new = np.clip(s + alpha * step, 0.0, 1.0)
+                f_new = log_objective(d, s_new)
+                if f_new < f + 1e-4 * float(np.dot(g, (s_new - s) * d.dx)):
+                    accepted = True
+                    break
+                alpha *= 0.5
+            if accepted:
                 break
-            alpha *= 0.5
         if not accepted:
             break
         s, f = s_new, f_new
